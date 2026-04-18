@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Reminder</title>
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f9fafb;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        color: #111827;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #e31b23;
+        padding: 32px;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 32px;
+      }
+
+      .greeting {
+        font-size: 18px;
+        color: #374151;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+
+      .message {
+        color: #6b7280;
+        margin-bottom: 24px;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .info-box {
+        background-color: #f9fafb;
+        border-left: 4px solid #e31b23;
+        padding: 20px;
+        margin: 24px 0;
+        border-radius: 4px;
+      }
+
+      .info-box h3 {
+        margin: 0 0 12px 0;
+        color: #111827;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .info-item:last-child {
+        border-bottom: none;
+      }
+
+      .info-label {
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      .info-value {
+        color: #111827;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .footer {
+        background-color: #f3f4f6;
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+
+      .footer-brand {
+        color: #e31b23;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>RentCore</h1>
+      </div>
+
+      <div class="content">
+        <p class="greeting">Hello {{customerName}},</p>
+
+        <p class="message">
+          This is a friendly reminder that your car rental is scheduled for pickup in 24 hours.
+        </p>
+
+        <div class="info-box">
+          <h3>Booking Details</h3>
+          <div class="info-item">
+            <span class="info-label">Vehicle:</span>
+            <span class="info-value">{{carMake}} {{carModel}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Pickup Date:</span>
+            <span class="info-value">{{pickupDate}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Pickup Time:</span>
+            <span class="info-value">{{pickupTime}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Branch:</span>
+            <span class="info-value">{{branchName}}</span>
+          </div>
+        </div>
+
+        <p class="message">
+          Please make sure to bring your valid driver's license and any required documents. If you need to make any changes to your booking, please contact us as soon as possible.
+        </p>
+
+        <p class="message" style="margin-bottom: 0;">
+          We look forward to serving you!
+        </p>
+      </div>
+
+      <div class="footer">
+        <p style="margin: 0 0 8px 0;">
+          <span class="footer-brand">RentCore</span> - Your Trusted Car Rental Partner
+        </p>
+        <p style="margin: 0;">
+          This is an automated reminder. Please do not reply to this email.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

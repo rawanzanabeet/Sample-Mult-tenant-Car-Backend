@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification</title>
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f9fafb;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        color: #111827;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #e31b23;
+        padding: 32px;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .header p {
+        color: rgba(255, 255, 255, 0.85);
+        margin: 8px 0 0;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 32px;
+      }
+
+      .greeting {
+        font-size: 18px;
+        color: #374151;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .sub-greeting {
+        color: #6b7280;
+        margin-bottom: 28px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .notification-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .notification-row {
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .notification-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: #e31b23;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .notification-body {
+        margin-left: 16px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .notification-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #111827;
+        margin: 0 0 4px;
+      }
+
+      .notification-subtitle {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0 0 6px;
+        line-height: 1.4;
+      }
+
+      .notification-meta {
+        font-size: 12px;
+        color: #9ca3af;
+        margin: 0;
+      }
+
+      .info-box {
+        background-color: #f9fafb;
+        border-left: 4px solid #e31b23;
+        padding: 20px;
+        margin: 24px 0;
+        border-radius: 4px;
+      }
+
+      .info-box h3 {
+        margin: 0 0 12px 0;
+        color: #111827;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .info-item:last-child {
+        border-bottom: none;
+      }
+
+      .info-label {
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      .info-value {
+        color: #111827;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #e31b23;
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      .btn:hover {
+        background-color: #b71c1c;
+      }
+
+      .btn-wrapper {
+        text-align: center;
+        margin-top: 28px;
+      }
+
+      .footer {
+        background-color: #f3f4f6;
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+
+      .footer-brand {
+        color: #e31b23;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>RentCore</h1>
+        <p>New Notification</p>
+      </div>
+
+      <div class="content">
+        <p class="greeting">Hello {{recipientName}},</p>
+        <p class="sub-greeting">You have a new activity notification from your RentCore account.</p>
+
+        <!-- Notification Card — mirrors the NotificationDropdown item layout -->
+        <div class="notification-card">
+          <div class="notification-row">
+            <!-- Avatar circle with actor initials -->
+            <div class="notification-avatar">{{actorInitials}}</div>
+            <div class="notification-body">
+              <p class="notification-title">{{actionTitle}}</p>
+              <p class="notification-subtitle">{{actorName}} — {{actionMessage}}</p>
+              <p class="notification-meta">{{timestamp}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details box -->
+        <div class="info-box">
+          <h3>Details</h3>
+          <div class="info-item">
+            <span class="info-label">Performed by:</span>
+            <span class="info-value">{{actorName}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Action:</span>
+            <span class="info-value">{{actionTitle}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Entity:</span>
+            <span class="info-value">{{entityName}}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Date & Time:</span>
+            <span class="info-value">{{timestamp}}</span>
+          </div>
+        </div>
+
+        <div class="btn-wrapper">
+          <a href="{{dashboardUrl}}" class="btn">View in Dashboard</a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p style="margin: 0 0 8px 0"><span class="footer-brand">RentCore</span> — Your Trusted Car Rental Partner</p>
+        <p style="margin: 0">This is an automated notification. Please do not reply to this email.</p>
+      </div>
+    </div>
+  </body>
+</html>

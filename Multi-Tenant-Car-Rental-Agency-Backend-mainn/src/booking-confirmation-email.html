@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Confirmation - RentCore</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-color: #f9fafb;
+    "
+  >
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f9fafb; padding: 20px 0">
+      <tr>
+        <td align="center">
+          <table
+            width="600"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="
+              max-width: 600px;
+              background: #ffffff;
+              border-radius: 8px;
+              overflow: hidden;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <!-- Header -->
+            <tr>
+              <td
+                style="background: linear-gradient(135deg, #e31b23 0%, #b71c1c 100%); padding: 30px; text-align: center"
+              >
+                <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #ffffff">RentCore</h1>
+              </td>
+            </tr>
+
+            <!-- Success Banner -->
+            <tr>
+              <td style="background: #059669; padding: 12px; text-align: center">
+                <span style="font-size: 16px; font-weight: 600; color: #ffffff">✓ Booking Confirmed</span>
+              </td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+              <td style="padding: 30px">
+                <!-- Greeting -->
+                <h2 style="margin: 0 0 12px 0; font-size: 22px; font-weight: 700; color: #111827">
+                  Hello, {{customerName}}!
+                </h2>
+                <p style="margin: 0 0 24px 0; font-size: 15px; color: #6b7280; line-height: 1.6">
+                  Your car rental booking has been confirmed. Here are your booking details:
+                </p>
+
+                <!-- Booking ID -->
+                <table
+                  width="100%"
+                  cellpadding="12"
+                  cellspacing="0"
+                  border="0"
+                  style="background: #fef2f2; border: 2px dashed #e31b23; border-radius: 8px; margin-bottom: 24px"
+                >
+                  <tr>
+                    <td style="font-size: 13px; color: #6b7280; font-weight: 500">BOOKING ID</td>
+                    <td align="right" style="font-size: 20px; font-weight: 700; color: #e31b23">#{{bookingId}}</td>
+                  </tr>
+                </table>
+
+                <!-- Vehicle Info -->
+                <table
+                  width="100%"
+                  cellpadding="16"
+                  cellspacing="0"
+                  border="0"
+                  style="background: #f9fafb; border-radius: 8px; margin-bottom: 16px"
+                >
+                  <tr>
+                    <td>
+                      <div style="font-size: 12px; color: #6b7280; font-weight: 500; margin-bottom: 6px">
+                        YOUR VEHICLE
+                      </div>
+                      <div style="font-size: 18px; font-weight: 700; color: #111827; margin-bottom: 8px">
+                        {{vehicleYear}} {{vehicleMake}} {{vehicleModel}}
+                      </div>
+                      <div style="font-size: 14px; color: #4b5563">
+                        {{vehicleTrim}} • {{vehicleCategory}} • {{licensePlate}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Rental Period -->
+                <table
+                  width="100%"
+                  cellpadding="16"
+                  cellspacing="0"
+                  border="0"
+                  style="background: #f9fafb; border-radius: 8px; margin-bottom: 16px"
+                >
+                  <tr>
+                    <td>
+                      <div style="font-size: 12px; color: #6b7280; font-weight: 500; margin-bottom: 8px">
+                        RENTAL PERIOD
+                      </div>
+                      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td
+                            width="48%"
+                            style="text-align: center; padding: 8px; background: #ffffff; border-radius: 6px"
+                          >
+                            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px">PICK-UP</div>
+                            <div style="font-size: 15px; font-weight: 600; color: #111827">{{startDate}}</div>
+                          </td>
+                          <td width="4%" style="text-align: center; color: #e31b23; font-size: 18px">→</td>
+                          <td
+                            width="48%"
+                            style="text-align: center; padding: 8px; background: #ffffff; border-radius: 6px"
+                          >
+                            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 4px">DROP-OFF</div>
+                            <div style="font-size: 15px; font-weight: 600; color: #111827">{{endDate}}</div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div style="text-align: center; margin-top: 10px; font-size: 13px; color: #6b7280">
+                        Duration: <strong style="color: #e31b23">{{totalDays}} days</strong>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Location -->
+                <table
+                  width="100%"
+                  cellpadding="16"
+                  cellspacing="0"
+                  border="0"
+                  style="background: #f9fafb; border-radius: 8px; margin-bottom: 16px"
+                >
+                  <tr>
+                    <td>
+                      <div style="font-size: 12px; color: #6b7280; font-weight: 500; margin-bottom: 6px">
+                        PICK-UP LOCATION
+                      </div>
+                      <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 4px">
+                        {{branchName}}
+                      </div>
+                      <div style="font-size: 14px; color: #6b7280">{{branchAddress}}, {{branchCity}}</div>
+                      <div style="font-size: 14px; color: #6b7280; margin-top: 8px">
+                        📞 {{branchPhone}} • ✉️ {{branchEmail}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Pricing -->
+                <table
+                  width="100%"
+                  cellpadding="16"
+                  cellspacing="0"
+                  border="0"
+                  style="background: #fef2f2; border: 2px solid #e31b23; border-radius: 8px; margin-bottom: 24px"
+                >
+                  <tr>
+                    <td>
+                      <table width="100%" cellpadding="6" cellspacing="0" border="0">
+                        <tr>
+                          <td style="font-size: 14px; color: #6b7280">Daily Rate</td>
+                          <td align="right" style="font-size: 14px; color: #111827; font-weight: 600">
+                            ${{dailyRate}}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="font-size: 14px; color: #6b7280">Duration</td>
+                          <td align="right" style="font-size: 14px; color: #111827; font-weight: 600">
+                            {{totalDays}} days
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2" style="padding: 6px 0">
+                            <div style="height: 1px; background: #e5e7eb"></div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="font-size: 16px; color: #111827; font-weight: 600">Total Amount</td>
+                          <td align="right" style="font-size: 22px; color: #e31b23; font-weight: 700">
+                            ${{totalPrice}}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Quick Tips -->
+                <div style="background: #eff6ff; border-radius: 8px; padding: 16px; margin-bottom: 24px">
+                  <div style="font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 8px">
+                    📋 What to Bring:
+                  </div>
+                  <div style="font-size: 13px; color: #4b5563; line-height: 1.6">
+                    • Valid driver's license<br />
+                    • Payment method<br />
+                    • Arrive 15 minutes early
+                  </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div style="text-align: center; margin-bottom: 20px">
+                  <a
+                    href="#"
+                    style="
+                      display: inline-block;
+                      background: #e31b23;
+                      color: #ffffff;
+                      padding: 14px 32px;
+                      border-radius: 6px;
+                      text-decoration: none;
+                      font-weight: 600;
+                      font-size: 15px;
+                    "
+                    >View Full Details</a
+                  >
+                </div>
+
+                <!-- Support Text -->
+                <p style="text-align: center; margin: 0; font-size: 13px; color: #6b7280">
+                  Questions? Email us at
+                  <a href="mailto:support@rentcore.com" style="color: #e31b23; text-decoration: none"
+                    >support@rentcore.com</a
+                  >
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="background: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb">
+                <p style="margin: 0 0 8px 0; font-size: 13px; color: #9ca3af">© 2026 RentCore. All rights reserved.</p>
+                <div style="font-size: 12px">
+                  <a href="#" style="color: #6b7280; text-decoration: none; margin: 0 8px">Help</a>
+                  <span style="color: #d1d5db">•</span>
+                  <a href="#" style="color: #6b7280; text-decoration: none; margin: 0 8px">Terms</a>
+                  <span style="color: #d1d5db">•</span>
+                  <a href="#" style="color: #6b7280; text-decoration: none; margin: 0 8px">Privacy</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

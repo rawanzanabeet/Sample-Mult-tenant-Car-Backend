@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insurance Expiration Alert</title>
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f9fafb;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        color: #111827;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #e31b23;
+        padding: 32px;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 32px;
+      }
+
+      .greeting {
+        font-size: 18px;
+        color: #374151;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+
+      .message {
+        color: #6b7280;
+        margin-bottom: 24px;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .alert-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .alert-urgent {
+        background-color: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+
+      .alert-warning {
+        background-color: #fffbeb;
+        color: #d97706;
+        border: 1px solid #fde68a;
+      }
+
+      .alert-info {
+        background-color: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+      }
+
+      .insurance-card {
+        background-color: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 24px;
+        margin: 24px 0;
+      }
+
+      .insurance-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+
+      .insurance-title {
+        color: #111827;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .coverage-badge {
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .coverage-full {
+        background-color: #10b981;
+        color: #ffffff;
+      }
+
+      .coverage-third-party {
+        background-color: #6366f1;
+        color: #ffffff;
+      }
+
+      .info-row {
+        display: flex;
+        padding: 8px 0;
+      }
+
+      .info-label {
+        color: #6b7280;
+        font-size: 14px;
+        min-width: 140px;
+        font-weight: 500;
+      }
+
+      .info-value {
+        color: #111827;
+        font-size: 14px;
+        flex: 1;
+      }
+
+      .expiry-highlight {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #e31b23;
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        margin-top: 24px;
+        text-align: center;
+      }
+
+      .footer {
+        background-color: #f3f4f6;
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+
+      .footer-brand {
+        color: #e31b23;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>RentCore</h1>
+      </div>
+
+      <div class="content">
+        <p class="greeting">Hello {{managerName}},</p>
+
+        <span class="alert-badge {{alertClass}}">{{alertMessage}}</span>
+
+        <p class="message">
+          The following car insurance is expiring soon and requires your attention. Please renew the insurance to ensure continuous coverage.
+        </p>
+
+        <div class="insurance-card">
+          <div class="insurance-header">
+            <h2 class="insurance-title">{{companyName}}</h2>
+            <span class="coverage-badge {{coverageClass}}">{{coverageType}}</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Document Number:</span>
+            <span class="info-value">{{documentNumber}}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Vehicle:</span>
+            <span class="info-value">{{carMake}} {{carModel}} {{carYear}}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">License Plate:</span>
+            <span class="info-value">{{licensePlate}}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Branch:</span>
+            <span class="info-value">{{branchName}}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Coverage Period:</span>
+            <span class="info-value">{{startDate}} - {{endDate}}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Expires In:</span>
+            <span class="info-value expiry-highlight">{{daysRemaining}} day(s)</span>
+          </div>
+        </div>
+
+        <p class="message">
+          Please take immediate action to renew this insurance policy to avoid any gaps in coverage.
+        </p>
+
+        <a href="{{dashboardLink}}" class="btn">View Car Details</a>
+      </div>
+
+      <div class="footer">
+        <p style="margin: 0 0 8px 0;">
+          <span class="footer-brand">RentCore</span> - Vehicle Management System
+        </p>
+        <p style="margin: 0;">
+          This is an automated notification. Please do not reply to this email.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

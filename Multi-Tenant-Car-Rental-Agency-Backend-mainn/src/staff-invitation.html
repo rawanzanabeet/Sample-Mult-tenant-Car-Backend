@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Role Invitation</title>
+    <style>
+      /* Base styles */
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f9fafb; /* Light background */
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        color: #111827;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #e31b23; /* Primary Red */
+        padding: 32px;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 40px 32px;
+        text-align: center;
+      }
+
+      .welcome-text {
+        font-size: 18px;
+        color: #374151;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+
+      .description {
+        color: #6b7280;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #e31b23; /* Primary Red */
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        transition: background-color 0.2s;
+      }
+
+      .btn:hover {
+        background-color: #b71c1c; /* Darker Red */
+      }
+
+      .footer {
+        background-color: #f3f4f6;
+        padding: 24px;
+        text-align: center;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .link {
+        color: #e31b23;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Welcome to RentCore</h1>
+      </div>
+
+      <div class="content">
+        <h2 class="welcome-text">You've been invited to join the team!</h2>
+
+        <p class="description">
+          You have been invited to join <strong>RentCore</strong> as a staff member. We are excited to have you on
+          board. Please accept this invitation to set up your account and get started.
+        </p>
+
+        <a href="http://localhost:3000/setup" class="btn">Accept Invitation</a>
+
+        <p style="margin-top: 32px; font-size: 14px; color: #6b7280">
+          If the button above doesn't work, copy and past the following link into your browser:<br />
+          <a href="http://localhost:3000/setup" class="link">http://localhost:3000/setup</a>
+        </p>
+      </div>
+
+      <div class="footer">
+        &copy; 2026 RentCore. All rights reserved.<br />
+        If you did not expect this invitation, please ignore this email.
+      </div>
+    </div>
+  </body>
+</html>
